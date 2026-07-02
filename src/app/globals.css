@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── shadcn/ui design tokens - light theme ──────────────────────────────
+     Anchored on the SataRobo brand: --primary = tím #7C3AED, --ring matches.
+     --accent is a *subtle* tím wash for component hovers (NOT the cam CTA;
+     the brand cam lives in the `accent-500/600` hex scale in tailwind.config). */
+  :root {
+    --background: 220 20% 97%; /* canvas #f7f8fa */
+    --foreground: 222 47% 11%; /* slate-900 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 262 83% 58%; /* tím #7C3AED (violet-600) */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%; /* slate-100 */
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%; /* slate-500 */
+
+    --accent: 262 60% 96%; /* subtle tím wash */
+    --accent-foreground: 262 72% 46%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%; /* slate-200 */
+    --input: 214 32% 91%;
+    --ring: 262 83% 58%; /* tím focus ring */
+
+    --radius: 0.75rem;
+
+    --canvas: #f7f8fa;
+  }
+
+  /* ── dark theme ─────────────────────────────────────────────────────────
+     Brand tím lightened to 62% L for contrast on dark surfaces. */
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 40% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 40% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 258 90% 66%; /* tím #8b5cf6 (violet-500), lightened for dark */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 22%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 258 90% 66%;
+  }
+
+  /* Khi in (xuất PDF phiếu nhận xét), luôn ép giao diện sáng kể cả đang ở
+     chế độ Tối - tránh nền tối lem vào bản in. */
+  @media print {
+    .dark {
+      --background: 0 0% 100%;
+      --foreground: 222 47% 11%;
+      --card: 0 0% 100%;
+      --card-foreground: 222 47% 11%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 222 47% 11%;
+      --secondary: 210 40% 96%;
+      --secondary-foreground: 222 47% 11%;
+      --muted: 210 40% 96%;
+      --muted-foreground: 215 16% 47%;
+      --accent: 262 60% 96%;
+      --accent-foreground: 262 72% 46%;
+      --border: 214 32% 91%;
+      --input: 214 32% 91%;
+    }
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Thin, subtle scrollbars to match the reference UI */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300/70 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400/70;
+  }
+}
+
+@layer components {
+  .brand-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .card {
+    @apply rounded-xl border bg-card text-card-foreground shadow-card;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium text-muted-foreground transition-colors;
+  }
+  .nav-link:hover {
+    @apply bg-muted text-foreground;
+  }
+  .nav-link-active {
+    @apply bg-primary-50 text-primary-700 dark:bg-primary-600/15 dark:text-primary-300;
+  }
+
+  .section-label {
+    @apply px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+}
